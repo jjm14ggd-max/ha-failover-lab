@@ -1,0 +1,10 @@
+2026-12-11 02:20:43.705 KST [657] LOG:  starting PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+2026-12-11 02:20:43.706 KST [657] LOG:  listening on IPv4 address "127.0.0.1", port 15432
+2026-12-11 02:20:43.720 KST [657] LOG:  listening on Unix socket "$LAB_ROOT/sock/.s.PGSQL.15432"
+2026-12-11 02:20:43.733 KST [660] LOG:  database system was shut down at 2026-12-11 02:20:43 KST
+2026-12-11 02:20:43.740 KST [657] LOG:  database system is ready to accept connections
+2026-12-11 02:20:43.965 KST [658] LOG:  checkpoint starting: immediate force wait
+2026-12-11 02:20:44.091 KST [658] LOG:  checkpoint complete: wrote 905 buffers (2.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.037 s, sync=0.031 s, total=0.127 s; sync files=311, longest=0.008 s, average=0.001 s; distance=11774 kB, estimate=11774 kB; lsn=0/2000060, redo lsn=0/2000028
+2026-12-11 02:20:46.662 KST [657] LOG:  received SIGHUP, reloading configuration files
+2026-12-11 02:21:05.682 KST [657] LOG:  received immediate shutdown request
+2026-12-11 02:21:05.699 KST [657] LOG:  database system is shut down

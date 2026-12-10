@@ -1,0 +1,33 @@
+2026-12-11 02:20:45.767 KST [679] LOG:  starting PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+2026-12-11 02:20:45.767 KST [679] LOG:  listening on IPv4 address "127.0.0.1", port 15433
+2026-12-11 02:20:45.781 KST [679] LOG:  listening on Unix socket "$LAB_ROOT/sock/.s.PGSQL.15433"
+2026-12-11 02:20:45.796 KST [682] LOG:  database system was interrupted; last known up at 2026-12-11 02:20:44 KST
+2026-12-11 02:20:46.491 KST [682] LOG:  entering standby mode
+2026-12-11 02:20:46.493 KST [682] LOG:  starting backup recovery with redo LSN 0/2000028, checkpoint LSN 0/2000060, on timeline ID 1
+2026-12-11 02:20:46.507 KST [682] LOG:  redo starts at 0/2000028
+2026-12-11 02:20:46.513 KST [682] LOG:  completed backup recovery with redo LSN 0/2000028 and end LSN 0/2000100
+2026-12-11 02:20:46.513 KST [682] LOG:  consistent recovery state reached at 0/2000100
+2026-12-11 02:20:46.513 KST [679] LOG:  database system is ready to accept read-only connections
+2026-12-11 02:20:46.532 KST [684] LOG:  started streaming WAL from primary at 0/3000000 on timeline 1
+2026-12-11 02:20:48.203 KST [679] LOG:  received SIGHUP, reloading configuration files
+2026-12-11 02:20:48.204 KST [679] LOG:  parameter "primary_conninfo" changed to "host=127.0.0.1 port=15434 user=replicator password=labpass application_name=standby1 sslmode=disable"
+2026-12-11 02:20:48.205 KST [682] LOG:  WAL receiver process shutdown requested
+2026-12-11 02:20:48.206 KST [684] FATAL:  terminating walreceiver process due to administrator command
+2026-12-11 02:20:48.421 KST [722] LOG:  started streaming WAL from primary at 0/3000000 on timeline 1
+2026-12-11 02:21:05.689 KST [682] LOG:  received promote request
+2026-12-11 02:21:05.693 KST [722] FATAL:  terminating walreceiver process due to administrator command
+2026-12-11 02:21:05.694 KST [682] LOG:  invalid record length at 0/35B4E98: expected at least 24, got 0
+2026-12-11 02:21:05.694 KST [682] LOG:  redo done at 0/35B4E70 system usage: CPU: user: 0.11 s, system: 0.07 s, elapsed: 19.18 s
+2026-12-11 02:21:05.694 KST [682] LOG:  last completed transaction was at log time 2026-12-11 02:21:05.6644+09
+2026-12-11 02:21:05.704 KST [682] LOG:  selected new timeline ID: 2
+2026-12-11 02:21:05.755 KST [801] postgres@lab 127.0.0.1(37568) ERROR:  cannot execute INSERT in a read-only transaction
+2026-12-11 02:21:05.755 KST [801] postgres@lab 127.0.0.1(37568) STATEMENT:  INSERT INTO lab_orders (worker, amount, payload) VALUES ($1, $2, $3) RETURNING id
+2026-12-11 02:21:05.755 KST [800] postgres@lab 127.0.0.1(37564) ERROR:  cannot execute INSERT in a read-only transaction
+2026-12-11 02:21:05.755 KST [800] postgres@lab 127.0.0.1(37564) STATEMENT:  INSERT INTO lab_orders (worker, amount, payload) VALUES ($1, $2, $3) RETURNING id
+2026-12-11 02:21:05.755 KST [798] postgres@lab 127.0.0.1(37544) ERROR:  cannot execute INSERT in a read-only transaction
+2026-12-11 02:21:05.755 KST [798] postgres@lab 127.0.0.1(37544) STATEMENT:  INSERT INTO lab_orders (worker, amount, payload) VALUES ($1, $2, $3) RETURNING id
+2026-12-11 02:21:05.755 KST [799] postgres@lab 127.0.0.1(37548) ERROR:  cannot execute INSERT in a read-only transaction
+2026-12-11 02:21:05.755 KST [799] postgres@lab 127.0.0.1(37548) STATEMENT:  INSERT INTO lab_orders (worker, amount, payload) VALUES ($1, $2, $3) RETURNING id
+2026-12-11 02:21:05.775 KST [682] LOG:  archive recovery complete
+2026-12-11 02:21:05.789 KST [680] LOG:  checkpoint starting: force
+2026-12-11 02:21:05.791 KST [679] LOG:  database system is ready to accept connections

@@ -1,0 +1,66 @@
+# Two-node PostgreSQL 16.2 streaming replication lab.
+#
+#   docker compose up -d
+#   ./scripts/test_failover.sh --mode async --link local   (LAB_MODE=docker)
+#   ./scripts/test_failover.sh --mode sync  --link local
+#   docker compose down -v      # wipe both data dirs
+#
+# Ports are published only so the host-side load generator and analyzer can
+# reach the pair; inside the stack the nodes talk on the compose network.
+# The WAN scenarios (--link wan / wan-drop) need the native setup, because the
+# latency relay has to sit between the two nodes.
+services:
+  primary:
+    image: postgres:16.2
+    container_name: ha-lab-primary
+    environment:
+      POSTGRES_PASSWORD: labpass
+      POSTGRES_DB: lab
+      POSTGRES_INITDB_ARGS: "--auth-local=trust --auth-host=scram-sha-256"
+    command: >
+      postgres
+      -c wal_level=replica
+      -c max_wal_senders=10
+      -c max_replication_slots=10
+      -c wal_keep_size=512MB
+      -c hot_standby=on
+      -c synchronous_commit=on
+      -c fsync=on
+      -c log_line_prefix='%m [%p] %u@%d '
+    ports:
+      - "15432:5432"
+    volumes:
+      - primary-data:/var/lib/postgresql/data
+      - ./docker/primary/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  standby:
+    image: postgres:16.2
+    container_name: ha-lab-standby
+    depends_on:
+      primary:
+        condition: service_healthy
+    environment:
+      REPL_USER: replicator
+      REPL_PASSWORD: labpass
+      PRIMARY_HOST: primary
+    entrypoint: ["/bin/bash", "/docker-standby/entrypoint.sh"]
+    command: >
+      postgres
+      -c port=5432
+      -c hot_standby=on
+      -c hot_standby_feedback=on
+      -c log_line_prefix='%m [%p] %u@%d '
+    ports:
+      - "15433:5432"
+    volumes:
+      - standby-data:/var/lib/postgresql/data
+      - ./docker/standby:/docker-standby:ro
+
+volumes:
+  primary-data:
+  standby-data:

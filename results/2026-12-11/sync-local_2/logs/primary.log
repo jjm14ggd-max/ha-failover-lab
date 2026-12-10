@@ -1,0 +1,13 @@
+2026-12-11 02:24:23.811 KST [230] LOG:  starting PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+2026-12-11 02:24:23.811 KST [230] LOG:  listening on IPv4 address "127.0.0.1", port 15432
+2026-12-11 02:24:23.823 KST [230] LOG:  listening on Unix socket "$LAB_ROOT/sock/.s.PGSQL.15432"
+2026-12-11 02:24:23.838 KST [233] LOG:  database system was shut down at 2026-12-11 02:24:23 KST
+2026-12-11 02:24:23.847 KST [230] LOG:  database system is ready to accept connections
+2026-12-11 02:24:24.021 KST [231] LOG:  checkpoint starting: immediate force wait
+2026-12-11 02:24:24.161 KST [231] LOG:  checkpoint complete: wrote 905 buffers (2.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.036 s, sync=0.049 s, total=0.141 s; sync files=311, longest=0.009 s, average=0.001 s; distance=11774 kB, estimate=11774 kB; lsn=0/2000060, redo lsn=0/2000028
+2026-12-11 02:24:26.448 KST [230] LOG:  received SIGHUP, reloading configuration files
+2026-12-11 02:24:26.448 KST [230] LOG:  parameter "synchronous_standby_names" changed to "*"
+2026-12-11 02:24:26.827 KST [257] replicator@[unknown] 127.0.0.1(47854) LOG:  standby "standby1" is now a synchronous standby with priority 1
+2026-12-11 02:24:26.827 KST [257] replicator@[unknown] 127.0.0.1(47854) STATEMENT:  START_REPLICATION SLOT "standby1" 0/3000000 TIMELINE 1
+2026-12-11 02:24:41.632 KST [230] LOG:  received immediate shutdown request
+2026-12-11 02:24:41.649 KST [230] LOG:  database system is shut down

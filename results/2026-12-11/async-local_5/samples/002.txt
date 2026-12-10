@@ -1,0 +1,2 @@
+state|streaming sync_state|async lag_bytes|936 flush_gap_bytes|936 sent_gap_bytes|0 write_lag_ms|0 flush_lag_ms|0 replay_lag_ms|4
+in_recovery|true replay_delay_ms|9 received_lsn|0/34B6E38 replayed_lsn|0/34B6E38

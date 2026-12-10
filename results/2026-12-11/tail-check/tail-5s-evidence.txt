@@ -1,0 +1,3 @@
+# promote 5초 꼬리 원자료 (async-wan-drop, 8초 부하 회차)
+# 시각: 2026-12-11 02:32:48~53 KST / standby.log
+

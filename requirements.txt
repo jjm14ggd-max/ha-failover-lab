@@ -1,0 +1,3 @@
+# Host-side measurement harness (load generator + analyzer).
+# The database itself runs in Docker or as native PostgreSQL 16 binaries.
+psycopg[binary]>=3.1

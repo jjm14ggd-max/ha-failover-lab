@@ -1,0 +1,5 @@
+{"t_load_start_ns": 1796923055175040129, "t_kill_ns": 1796923070402323811, "t_kill_iso": "2026-12-11T02:17:50+09:00",
+ "t_promote_start_ns": 1796923070410816901,
+ "t_promote_done_ns": 1796923070646201227, "t_rw_ns": 1796923070658641166,
+ "mode": "async", "link": "local", "wan_delay_s": 0.02, "inflight_dropped": false,
+ "load_seconds": 12, "workers": 4, "lab_mode": "native"}

@@ -1,0 +1,14 @@
+2026-12-11 02:33:54.096 KST [246] LOG:  starting PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+2026-12-11 02:33:54.096 KST [246] LOG:  listening on IPv4 address "127.0.0.1", port 15432
+2026-12-11 02:33:54.108 KST [246] LOG:  listening on Unix socket "$LAB_ROOT/sock/.s.PGSQL.15432"
+2026-12-11 02:33:54.123 KST [249] LOG:  database system was shut down at 2026-12-11 02:33:53 KST
+2026-12-11 02:33:54.131 KST [246] LOG:  database system is ready to accept connections
+2026-12-11 02:33:54.316 KST [247] LOG:  checkpoint starting: immediate force wait
+2026-12-11 02:33:54.578 KST [247] LOG:  checkpoint complete: wrote 905 buffers (2.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.046 s, sync=0.141 s, total=0.262 s; sync files=311, longest=0.101 s, average=0.001 s; distance=11774 kB, estimate=11774 kB; lsn=0/2000060, redo lsn=0/2000028
+2026-12-11 02:33:57.442 KST [246] LOG:  received SIGHUP, reloading configuration files
+2026-12-11 02:34:16.465 KST [246] LOG:  received immediate shutdown request
+2026-12-11 02:34:16.467 KST [314] replicator@[unknown] 127.0.0.1(45248) LOG:  could not receive data from client: Connection reset by peer
+2026-12-11 02:34:16.467 KST [314] replicator@[unknown] 127.0.0.1(45248) STATEMENT:  START_REPLICATION SLOT "standby1" 0/3000000 TIMELINE 1
+2026-12-11 02:34:16.467 KST [314] replicator@[unknown] 127.0.0.1(45248) LOG:  unexpected EOF on standby connection
+2026-12-11 02:34:16.467 KST [314] replicator@[unknown] 127.0.0.1(45248) STATEMENT:  START_REPLICATION SLOT "standby1" 0/3000000 TIMELINE 1
+2026-12-11 02:34:16.487 KST [246] LOG:  database system is shut down
