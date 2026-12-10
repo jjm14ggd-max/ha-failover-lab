@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="850" viewBox="0 0 1010 850" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">PostgreSQL 16.2 streaming-replication failover benchmark</title>
+<desc id="chartDesc">Median RTO, throughput and lost commits for 23 measured failover runs across five replication scenarios.</desc>
+<rect x="0" y="0" width="1010" height="850" fill="#ffffff"/>
+<text x="16.0" y="30.0" font-size="20" fill="#1f2328" text-anchor="start" font-weight="700">Failover benchmark — PostgreSQL 16.2 streaming replication</text>
+<text x="16.0" y="52.0" font-size="12" fill="#5b6470" text-anchor="start" font-weight="normal">23 measured runs · 12 s load · 4 workers · crash via SIGQUIT, promote with pg_ctl, RTO = crash → first commit acknowledged on the promoted node</text>
+<text x="16.0" y="70.0" font-size="12" fill="#5b6470" text-anchor="start" font-weight="normal">Each dot is one run. Bar = median (p50), line = min–max. sync-wan has n=3; the rest have n=5.</text>
+<text x="16.0" y="92.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="700">RTO</text>
+<text x="16.0" y="109.0" font-size="11" fill="#5b6470" text-anchor="start" font-weight="normal">milliseconds — lower is better</text>
+<line x1="196" y1="268" x2="976" y2="268" stroke="#c8cdd4" stroke-width="1"/>
+<line x1="196.0" y1="118" x2="196.0" y2="268" stroke="#e7ebf0" stroke-width="1"/>
+<text x="196.0" y="284.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">0 ms</text>
+<line x1="326.0" y1="118" x2="326.0" y2="268" stroke="#e7ebf0" stroke-width="1"/>
+<text x="326.0" y="284.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">100 ms</text>
+<line x1="456.0" y1="118" x2="456.0" y2="268" stroke="#e7ebf0" stroke-width="1"/>
+<text x="456.0" y="284.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">200 ms</text>
+<line x1="586.0" y1="118" x2="586.0" y2="268" stroke="#e7ebf0" stroke-width="1"/>
+<text x="586.0" y="284.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">300 ms</text>
+<line x1="716.0" y1="118" x2="716.0" y2="268" stroke="#e7ebf0" stroke-width="1"/>
+<text x="716.0" y="284.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">400 ms</text>
+<line x1="846.0" y1="118" x2="846.0" y2="268" stroke="#e7ebf0" stroke-width="1"/>
+<text x="846.0" y="284.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">500 ms</text>
+<line x1="976.0" y1="118" x2="976.0" y2="268" stroke="#e7ebf0" stroke-width="1"/>
+<text x="976.0" y="284.0" font-size="11" fill="#5b6470" text-anchor="end" font-weight="normal">600 ms</text>
+<text x="182.0" y="137.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · same host</text>
+<text x="182.0" y="151.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="124.5" width="296.3" height="17" rx="3" fill="#60a5fa" fill-opacity="0.85"/>
+<line x1="390.7" y1="133.0" x2="529.7" y2="133.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="390.7" y1="128.0" x2="390.7" y2="138.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="529.7" y1="128.0" x2="529.7" y2="138.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="407.2" cy="133.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="529.7" cy="133.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="390.7" cy="133.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="501.9" cy="133.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="492.3" cy="133.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="500.3" y="137.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">228 ms</text>
+<text x="182.0" y="163.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · 20 ms one-way</text>
+<text x="182.0" y="177.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="150.5" width="197.9" height="17" rx="3" fill="#3b82f6" fill-opacity="0.85"/>
+<line x1="384.6" y1="159.0" x2="759.5" y2="159.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="384.6" y1="154.0" x2="384.6" y2="164.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="759.5" y1="154.0" x2="759.5" y2="164.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="759.5" cy="159.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="393.9" cy="159.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="384.6" cy="159.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="386.2" cy="159.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="396.5" cy="159.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="401.9" y="163.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">152 ms  (145–434)</text>
+<text x="182.0" y="189.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · 20 ms + WAL drop</text>
+<text x="182.0" y="203.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="176.5" width="196.9" height="17" rx="3" fill="#1d4ed8" fill-opacity="0.85"/>
+<line x1="380.7" y1="185.0" x2="623.4" y2="185.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="380.7" y1="180.0" x2="380.7" y2="190.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="623.4" y1="180.0" x2="623.4" y2="190.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="392.9" cy="185.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="381.1" cy="185.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="380.7" cy="185.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="623.4" cy="185.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="494.4" cy="185.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="400.9" y="189.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">152 ms  (142–329)</text>
+<text x="182.0" y="215.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">sync · same host</text>
+<text x="182.0" y="229.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="202.5" width="318.9" height="17" rx="3" fill="#34d399" fill-opacity="0.85"/>
+<line x1="381.2" y1="211.0" x2="753.0" y2="211.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="381.2" y1="206.0" x2="381.2" y2="216.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="753.0" y1="206.0" x2="753.0" y2="216.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="514.9" cy="211.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="700.0" cy="211.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="490.4" cy="211.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="753.0" cy="211.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="381.2" cy="211.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="522.9" y="215.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">245 ms  (142–428)</text>
+<text x="182.0" y="241.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">sync · 20 ms one-way</text>
+<text x="182.0" y="255.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=3</text>
+<rect x="196" y="228.5" width="193.7" height="17" rx="3" fill="#047857" fill-opacity="0.85"/>
+<line x1="388.1" y1="237.0" x2="926.3" y2="237.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="388.1" y1="232.0" x2="388.1" y2="242.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="926.3" y1="232.0" x2="926.3" y2="242.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="926.3" cy="237.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="389.7" cy="237.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="388.1" cy="237.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="397.7" y="241.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">149 ms  (148–562)</text>
+<text x="16.0" y="316.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="700">Throughput</text>
+<text x="16.0" y="333.0" font-size="11" fill="#5b6470" text-anchor="start" font-weight="normal">commits per second (p50 of each run) — higher is better</text>
+<line x1="196" y1="492" x2="976" y2="492" stroke="#c8cdd4" stroke-width="1"/>
+<line x1="196.0" y1="342" x2="196.0" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="196.0" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">0 TPS</text>
+<line x1="282.7" y1="342" x2="282.7" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="282.7" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">100 TPS</text>
+<line x1="369.3" y1="342" x2="369.3" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="369.3" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">200 TPS</text>
+<line x1="456.0" y1="342" x2="456.0" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="456.0" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">300 TPS</text>
+<line x1="542.7" y1="342" x2="542.7" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="542.7" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">400 TPS</text>
+<line x1="629.3" y1="342" x2="629.3" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="629.3" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">500 TPS</text>
+<line x1="716.0" y1="342" x2="716.0" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="716.0" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">600 TPS</text>
+<line x1="802.7" y1="342" x2="802.7" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="802.7" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">700 TPS</text>
+<line x1="889.3" y1="342" x2="889.3" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="889.3" y="508.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">800 TPS</text>
+<line x1="976.0" y1="342" x2="976.0" y2="492" stroke="#e7ebf0" stroke-width="1"/>
+<text x="976.0" y="508.0" font-size="11" fill="#5b6470" text-anchor="end" font-weight="normal">900 TPS</text>
+<text x="182.0" y="361.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · same host</text>
+<text x="182.0" y="375.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="348.5" width="663.1" height="17" rx="3" fill="#60a5fa" fill-opacity="0.85"/>
+<line x1="790.5" y1="357.0" x2="883.4" y2="357.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="790.5" y1="352.0" x2="790.5" y2="362.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="883.4" y1="352.0" x2="883.4" y2="362.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="826.2" cy="357.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="861.4" cy="357.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="790.5" cy="357.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="859.1" cy="357.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="883.4" cy="357.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="867.1" y="361.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">765</text>
+<text x="182.0" y="387.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · 20 ms one-way</text>
+<text x="182.0" y="401.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="374.5" width="733.9" height="17" rx="3" fill="#3b82f6" fill-opacity="0.85"/>
+<line x1="647.9" y1="383.0" x2="953.1" y2="383.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="647.9" y1="378.0" x2="647.9" y2="388.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="953.1" y1="378.0" x2="953.1" y2="388.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="647.9" cy="383.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="721.2" cy="383.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="953.1" cy="383.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="931.2" cy="383.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="929.9" cy="383.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="937.9" y="387.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">847</text>
+<text x="182.0" y="413.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · 20 ms + WAL drop</text>
+<text x="182.0" y="427.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="400.5" width="639.0" height="17" rx="3" fill="#1d4ed8" fill-opacity="0.85"/>
+<line x1="805.4" y1="409.0" x2="927.6" y2="409.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="805.4" y1="404.0" x2="805.4" y2="414.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="927.6" y1="404.0" x2="927.6" y2="414.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="805.4" cy="409.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="833.3" cy="409.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="835.0" cy="409.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="927.6" cy="409.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="864.4" cy="409.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="843.0" y="413.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">737</text>
+<text x="182.0" y="439.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">sync · same host</text>
+<text x="182.0" y="453.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="426.5" width="436.4" height="17" rx="3" fill="#34d399" fill-opacity="0.85"/>
+<line x1="482.7" y1="435.0" x2="636.5" y2="435.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="482.7" y1="430.0" x2="482.7" y2="440.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="636.5" y1="430.0" x2="636.5" y2="440.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="636.5" cy="435.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="633.1" cy="435.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="619.4" cy="435.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="632.4" cy="435.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="482.7" cy="435.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="640.4" y="439.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">504</text>
+<text x="182.0" y="465.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">sync · 20 ms one-way</text>
+<text x="182.0" y="479.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=3</text>
+<rect x="196" y="452.5" width="71.2" height="17" rx="3" fill="#047857" fill-opacity="0.85"/>
+<line x1="242.0" y1="461.0" x2="267.2" y2="461.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="242.0" y1="456.0" x2="242.0" y2="466.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="267.2" y1="456.0" x2="267.2" y2="466.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="242.0" cy="461.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="267.2" cy="461.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="267.2" cy="461.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="275.2" y="465.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">82</text>
+<text x="16.0" y="540.0" font-size="14" fill="#1f2328" text-anchor="start" font-weight="700">Lost commits</text>
+<text x="16.0" y="557.0" font-size="11" fill="#5b6470" text-anchor="start" font-weight="normal">rows a client committed successfully that the promoted node never had — lower is better</text>
+<line x1="196" y1="716" x2="976" y2="716" stroke="#c8cdd4" stroke-width="1"/>
+<line x1="196.0" y1="566" x2="196.0" y2="716" stroke="#e7ebf0" stroke-width="1"/>
+<text x="196.0" y="732.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">0 rows</text>
+<line x1="352.0" y1="566" x2="352.0" y2="716" stroke="#e7ebf0" stroke-width="1"/>
+<text x="352.0" y="732.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">5 rows</text>
+<line x1="508.0" y1="566" x2="508.0" y2="716" stroke="#e7ebf0" stroke-width="1"/>
+<text x="508.0" y="732.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">10 rows</text>
+<line x1="664.0" y1="566" x2="664.0" y2="716" stroke="#e7ebf0" stroke-width="1"/>
+<text x="664.0" y="732.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">15 rows</text>
+<line x1="820.0" y1="566" x2="820.0" y2="716" stroke="#e7ebf0" stroke-width="1"/>
+<text x="820.0" y="732.0" font-size="11" fill="#5b6470" text-anchor="middle" font-weight="normal">20 rows</text>
+<line x1="976.0" y1="566" x2="976.0" y2="716" stroke="#e7ebf0" stroke-width="1"/>
+<text x="976.0" y="732.0" font-size="11" fill="#5b6470" text-anchor="end" font-weight="normal">25 rows</text>
+<text x="182.0" y="585.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · same host</text>
+<text x="182.0" y="599.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="572.5" width="93.6" height="17" rx="3" fill="#60a5fa" fill-opacity="0.85"/>
+<line x1="196.0" y1="581.0" x2="352.0" y2="581.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="196.0" y1="576.0" x2="196.0" y2="586.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="352.0" y1="576.0" x2="352.0" y2="586.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="289.6" cy="581.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="352.0" cy="581.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="227.2" cy="581.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="352.0" cy="581.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="196.0" cy="581.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="297.6" y="585.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">3  max 5</text>
+<text x="182.0" y="611.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · 20 ms one-way</text>
+<text x="182.0" y="625.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="598.5" width="468.0" height="17" rx="3" fill="#3b82f6" fill-opacity="0.85"/>
+<line x1="320.8" y1="607.0" x2="944.8" y2="607.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="320.8" y1="602.0" x2="320.8" y2="612.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="944.8" y1="602.0" x2="944.8" y2="612.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="320.8" cy="607.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="757.6" cy="607.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="664.0" cy="607.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="944.8" cy="607.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="414.4" cy="607.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="672.0" y="611.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">15  max 24</text>
+<text x="182.0" y="637.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">async · 20 ms + WAL drop</text>
+<text x="182.0" y="651.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="624.5" width="686.4" height="17" rx="3" fill="#1d4ed8" fill-opacity="0.85"/>
+<line x1="383.2" y1="633.0" x2="976.0" y2="633.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="383.2" y1="628.0" x2="383.2" y2="638.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<line x1="976.0" y1="628.0" x2="976.0" y2="638.0" stroke="#1f2328" stroke-width="1.2" stroke-opacity="0.55"/>
+<circle cx="976.0" cy="633.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="383.2" cy="633.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="882.4" cy="633.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="632.8" cy="633.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="882.4" cy="633.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="890.4" y="637.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">22  max 25</text>
+<text x="182.0" y="663.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">sync · same host</text>
+<text x="182.0" y="677.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=5</text>
+<rect x="196" y="650.5" width="1.0" height="17" rx="3" fill="#34d399" fill-opacity="0.85"/>
+<circle cx="196.0" cy="659.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="196.0" cy="659.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="196.0" cy="659.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="196.0" cy="659.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="196.0" cy="659.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="204.0" y="663.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">0  0 in every run</text>
+<text x="182.0" y="689.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="normal">sync · 20 ms one-way</text>
+<text x="182.0" y="703.0" font-size="10" fill="#5b6470" text-anchor="end" font-weight="normal">n=3</text>
+<rect x="196" y="676.5" width="1.0" height="17" rx="3" fill="#047857" fill-opacity="0.85"/>
+<circle cx="196.0" cy="685.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="196.0" cy="685.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<circle cx="196.0" cy="685.0" r="2.6" fill="#1f2328" fill-opacity="0.55"/>
+<text x="204.0" y="689.0" font-size="11.5" fill="#5b6470" text-anchor="start" font-weight="normal">0  0 in every run</text>
+<text x="16.0" y="762.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">async paid 171 lost commits out of 287,759 acknowledged (0.06%); sync lost none in 8/8 runs — at 1/6 to 1/9 of the throughput on a 20 ms link.</text>
+<text x="16.0" y="780.0" font-size="11" fill="#5b6470" text-anchor="start" font-weight="normal">One extra run in the same conditions showed a 5.1 s promote tail (wal_retrieve_retry_interval = 5 s); it is discussed in §2 and kept out of this chart.</text>
+<text x="16.0" y="798.0" font-size="10" fill="#5b6470" text-anchor="start" font-weight="normal">Source: results/2026-12-11/runs.csv · generated by scripts/plot_benchmark.py</text>
+</svg>

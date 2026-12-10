@@ -41,6 +41,10 @@
 | `sync-local` | 5 | **245.3** (142.5~428.5) | 14.0 | 213.5 | 1.1 | **0** (0~0) | 0.00% | 1.0 KB | 5.54 / 10.61 | 504 |
 | `sync-wan` | 3 | **149.0** (147.8~561.8) | 19.8 | 119.1 | 12.1 | **0** (0~0) | 0.00% | 1.8 KB | **46.98** / 51.72 | **82** |
 
+![RTO, throughput and lost commits by scenario](docs/failover-benchmark.svg)
+
+*위 표를 원자료에서 바로 그린 그림입니다 — `scripts/plot_benchmark.py`가 `results/2026-12-11/runs.csv`를 읽어 `docs/failover-benchmark.svg`를 만듭니다. 점 하나가 실험 1회, 막대가 p50, 선이 min~max입니다. 회차별 편차(promote가 112~124ms 군과 212~245ms 군으로 갈린 것)가 점으로 드러납니다.*
+
 합계: async 15회 / 커밋 221,212건 / 유실 171건(0.077%). sync 8회 / 커밋 66,547건 / **유실 0건**.
 
 ### 읽는 법
@@ -51,6 +55,52 @@
 3. **async 유실은 "모드"가 아니라 "크래시 순간 standby가 flush하지 못한 WAL 구간"이 결정한다.** 같은 호스트(왕복 <1ms)에서는 flush gap 0~3.8KB → 유실 0~5건. 편도 20ms 링크에서는 16~26KB → 4~25건. 커밋 레이트(≈800/s)에 RTT를 곱한 값과 같은 자릿수다. → **RPO를 RTT×TPS로 어림할 수 있다.**
 4. **전송 중 바이트를 폐기하는 크래시 모델(`wan-drop`)은 결론을 바꾸지 못했다.** 이미 wal sender가 소켓에 다 넘긴 뒤였고, 유실은 standby가 flush하지 못한 구간에서 났다(6~25건). 크래시 모델을 바꿔도 자릿수는 그대로다.
 5. **sync의 대가는 12.5배 지연, 1/9 처리량이다.** 편도 20ms 링크에서 커밋 p50이 3.75ms → 46.98ms, TPS 765 → 82. 유실 0건은 8회 전부였다. 즉 **"유실 0"은 공짜가 아니라 초당 커밋 수로 지불한다.**
+
+### 커밋 한 건이 어디서 갈리나 — sync vs async
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant App as load_client<br/>(4 workers)
+    participant P as primary :15432
+    participant S as standby :15433
+    Note over App,S: async — synchronous_standby_names 없음
+    App->>P: COMMIT
+    P->>P: WAL flush + fsync (로컬)
+    P-->>App: COMMIT ok
+    P-)S: WAL stream (fire-and-forget)
+    Note over P,S: 여기서 SIGQUIT → S가 flush 못한 구간이 유실<br/>(같은 호스트 0~3.8KB, 편도 20ms 16~26KB)
+    Note over App,S: sync — synchronous_standby_names='*', synchronous_commit=on
+    App->>P: COMMIT
+    P->>S: WAL 전송 + flush 요청
+    S->>S: flush + fsync
+    S-->>P: flush LSN 회신
+    P-->>App: COMMIT ok (standby flush 이후)
+    Note over P,S: 크래시해도 ack한 커밋은 S에 있다<br/>대가: RTT가 커밋 지연에 그대로 붙는다 (편도 20ms에서 p50 3.75 → 46.98ms)
+```
+
+### promote가 5.1초 멈춘 회차 — `wal_retrieve_retry_interval`
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as analyze.py
+    participant S as standby (승격 대상)
+    participant W as wal receiver / archive
+    A->>A: SIGQUIT → primary 사망, 이 시각이 RTO의 시작
+    A->>S: pg_ctl promote -w
+    S->>S: received promote request
+    S->>S: waiting for WAL to become available at 0/33EC920
+    Note over S,W: 스트림 끝이 잘려 "더 받을 WAL"이 없음<br/>receiver는 wal_retrieve_retry_interval(기본 5s)마다 재시도
+    S->>W: WAL 재요청
+    W-->>S: 없음
+    Note over S: 정확히 5.000초 뒤
+    S->>S: redo done → read-write
+    S-->>A: pg_is_in_recovery() = false (5ms 폴링)
+    Note over A: 이 회차 promote 5,119ms → RTO p99 설계에 5초를 넣어야 한다<br/>같은 조건 재확인 5회에서는 재현되지 않음(tail risk)
+```
+
+11회 중 1회에서만 나온 꼬리라 본 그림(p50)에서는 빠져 있습니다. 원자료는 `results/2026-12-11/tail-check/`에 있고, 재현 조건을 고정하는 것이 §8의 다음 항목입니다.
 
 `sync` 조건은 `synchronous_standby_names='*'`, `synchronous_commit=on`. `async` 조건은 `synchronous_standby_names` 없음 + `synchronous_commit=on`(= 로컬 fsync만 보장, 복제는 fire-and-forget).
 
@@ -155,6 +205,8 @@ struct passwd *getpwuid(uid_t uid) { (void)uid; return &fake_pw; }   /* fake_pw:
 ha-failover-lab/
 ├── docker-compose.yml              # postgres:16.2 primary + standby(자동 pg_basebackup)
 ├── requirements.txt                # 호스트 하네스용 psycopg3
+├── docs/
+│   └── failover-benchmark.svg      # RTO·TPS·유실 커밋 차트(runs.csv에서 생성)
 ├── scripts/
 │   ├── setup_cluster.sh            # 네이티브 2노드 구성(initdb→basebackup→스트리밍 확인)
 │   ├── teardown_cluster.sh         # 정지/삭제
@@ -163,7 +215,8 @@ ha-failover-lab/
 │   ├── load_client.py              # 커밋 ack 원장을 남기는 부하 생성기
 │   ├── wan_relay.py                # 복제 경로 지연 주입(편도 20ms)
 │   ├── analyze.py                  # RTO·검지·promote·유실 차집합 계산 → run.json/csv
-│   └── summary.py                  # runs.csv → 요약 표
+│   ├── summary.py                  # runs.csv → 요약 표
+│   └── plot_benchmark.py           # runs.csv → docs/failover-benchmark.svg (의존성 없음)
 ├── terraform/rds-aurora-minimal/   # main.tf / variables.tf / outputs.tf (Multi-AZ + replica)
 └── results/2026-12-11/             # runs.csv, SUMMARY.md, env.txt, 실행 23개 폴더(원자료)
     └── tail-check/                 # promote 5초 꼬리 원자료 + 같은 조건 재확인 5회
